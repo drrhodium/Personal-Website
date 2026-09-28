@@ -1,35 +1,35 @@
-import type { Metadata } from 'next';
-import './globals.css';
+import type { Metadata } from "next";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: 'Rohith Ejjaparapu | Portfolio',
-  description: 'Personal portfolio and professional journey of Rohith Ejjaparapu - AI/ML Engineer and Consultant.',
+  title: "Rohith Ejjaparapu | Account Management, Consulting & Product",
+  description:
+    "Rohith Ejjaparapu works across account management, consulting, and product, with manufacturing and aftermarket experience across aviation, aerospace and defense, automotive, discrete manufacturing, and energy. Based in Bengaluru, open to opportunities worldwide.",
+  metadataBase: new URL("https://www.rohithejjaparapu.com"),
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "Rohith Ejjaparapu | Account Management, Consulting & Product",
+    description: "Business strategy, AI use cases, and customer delivery across manufacturing and aftermarket operations.",
+    url: "https://www.rohithejjaparapu.com",
+    siteName: "Rohith Ejjaparapu",
+    type: "website",
+  },
   icons: {
-    icon: [
-      { url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2563eb"/><text x="50" y="65" font-family="Arial, sans-serif" font-size="60" font-weight="bold" text-anchor="middle" fill="white">r</text></svg>' },
-      { url: '/favicon.ico' }
-    ],
-    apple: '🚀',
-    shortcut: '🚀',
+    icon: [{ url: "/rohith-re-icon.svg", type: "image/svg+xml" }],
+    shortcut: "/rohith-re-icon.svg",
+    apple: "/apple-touch-icon.png",
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" className="!scroll-smooth">
-      <head>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232563eb'/><text x='50' y='65' font-family='Arial, sans-serif' font-size='60' font-weight='bold' text-anchor='middle' fill='white'>r</text></svg>" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Nunito:wght@700&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body antialiased">
-        {children}
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
