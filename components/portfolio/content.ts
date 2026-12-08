@@ -10,11 +10,11 @@ export const focusAreas = [
     evidence: [
       [
         "15% YoY",
-        "Pipeline growth supported by go-to-market playbooks at Tech Mahindra.",
+        "Pipeline growth supported by go-to-market playbooks.",
       ],
       [
         "50%+ of clients",
-        "Drove additional adoption across more than half of clients at Tech Mahindra.",
+        "Drove additional adoption across more than half of clients.",
       ],
       [
         "Global accounts",
@@ -185,8 +185,14 @@ export const roles = [
 export const employers = [
   {
     company: "Ramco Systems",
-    context: "Aviation enterprise software · Two stints",
-    stints: [roles[0], roles[2]],
+    context: "Aviation enterprise software",
+    stints: [{
+      ...roles[0],
+      role: "Solution Lead",
+      period: "JUN 2015 - MAY 2022 · MAR 2026 - PRESENT",
+      summary: "Experience across the aviation customer lifecycle, from product demonstrations and deal closure to implementation, AI use cases, and team leadership.",
+      details: [...roles[0].details, ...roles[2].details],
+    }],
   },
   {
     company: "Tech Mahindra",

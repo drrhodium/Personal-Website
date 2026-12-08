@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   ArrowRight,
   MessageCircle,
   Plus,
@@ -91,6 +93,27 @@ export function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFocus, setActiveFocus] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const projectTrack = useRef<HTMLDivElement>(null);
+  const [projectEdges, setProjectEdges] = useState({ start: true, end: false });
+  const allProjects = [
+    ...recentPrototypes,
+    ...personalProjects.slice(0, 2).map(project => ({ ...project, detail: "", action: "Watch walkthrough", label: "PERSONAL PROJECT · SOFTWARE PROTOTYPE" })),
+    {
+      title: "Touch Grass",
+      description: "A personal focus-device prototype pairing an NFC tag, a 3D-printed enclosure, and an iPhone app to manage distracting apps. A small physical reminder that not every notification deserves a meeting.",
+      detail: "Designed around a tap-to-toggle interaction using Apple Shortcuts and Screen Time. The project includes the iOS app and a custom enclosure for the NFC tag.",
+      href: "/touch-grass.webp",
+      action: "View enclosure design",
+      label: "HARDWARE · iOS PROTOTYPE",
+    },
+    ...personalProjects.slice(2).map(project => ({ ...project, detail: "", action: "Watch walkthrough", label: "PERSONAL PROJECT · MEAL PLANNING" })),
+  ];
+  function moveProjects(direction: number) {
+    const track = projectTrack.current;
+    if (!track) return;
+    const card = track.querySelector<HTMLElement>(".personal-project-card");
+    track.scrollBy({ left: direction * ((card?.offsetWidth ?? 320) + 24), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
   const nav = [
     ["Work", "#work"],
     ["Experience", "#experience"],
@@ -380,103 +403,33 @@ export function Portfolio() {
                   feedback unusually direct.
                 </p>
               </div>
-              <div className="experiment-list">
-                {recentPrototypes.map((project, index) => (
-                  <article className="recent-prototype" key={project.title}>
-                    <span className="experiment-number">{String(index + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h4>{project.title}</h4>
-                      <p>{project.description}</p>
-                      <details className="project-note">
-                        <summary>About the prototype <Plus size={17} /></summary>
-                        <div><p>{project.detail}</p></div>
-                      </details>
-                      <a className="prototype-action" href={project.href} target="_blank" rel="noopener noreferrer">
-                        {project.action} <ArrowUpRight size={17} />
-                      </a>
-                      <span className="mini-link">{project.label}</span>
-                    </div>
-                  </article>
-                ))}
-                {personalProjects.slice(0, 2).map((project, index) => (
-                  <a
-                    key={project.title}
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="experiment-number">
-                      {String(index + 4).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h4>
-                        {project.title}
-                        <ArrowUpRight size={20} />
-                      </h4>
-                      <p>{project.description}</p>
-                      <span className="mini-link">
-                        PERSONAL PROJECT · WATCH WALKTHROUGH
-                      </span>
-                    </div>
-                  </a>
-                ))}
-                <article className="touch-grass-project">
-                  <span className="experiment-number">06</span>
+              <div className="personal-carousel" role="region" aria-roledescription="carousel" aria-label="Personal projects">
+                <div className="project-carousel-controls">
+                  <p>Seven projects. Different kinds of curiosity.</p>
                   <div>
-                    <h4>Touch Grass</h4>
-                    <p>
-                      A personal focus-device prototype pairing an NFC tag, a
-                      3D-printed enclosure, and an iPhone app to manage
-                      distracting apps. A small physical reminder that not every
-                      notification deserves a meeting.
-                    </p>
-                    <details className="project-note">
-                      <summary>
-                        About the prototype <Plus size={17} />
-                      </summary>
-                      <div>
-                        <Image
-                          src="/touch-grass.webp"
-                          alt="3D design preview of the green Touch Grass NFC enclosure with a fingerprint design"
-                          width={1000}
-                          height={1000}
-                          sizes="(max-width: 600px) 85vw, 400px"
-                        />
-                        <p>
-                          Designed around a tap-to-toggle interaction using
-                          Apple Shortcuts and Screen Time. The project includes
-                          the iOS app and a custom enclosure for the NFC tag.
-                          Shown here: a 3D preview of the enclosure design.
-                        </p>
-                      </div>
-                    </details>
-                    <span className="mini-link">
-                      PERSONAL PROJECT · HARDWARE & iOS PROTOTYPE
-                    </span>
+                    <button type="button" aria-label="Previous personal project" aria-controls="personal-project-track" disabled={projectEdges.start} onClick={() => moveProjects(-1)}><ChevronLeft size={20} /></button>
+                    <button type="button" aria-label="Next personal project" aria-controls="personal-project-track" disabled={projectEdges.end} onClick={() => moveProjects(1)}><ChevronRight size={20} /></button>
                   </div>
-                </article>
-                {personalProjects.slice(2).map((project, index) => (
-                  <a
-                    key={project.title}
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="experiment-number">
-                      {String(index + 7).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h4>
-                        {project.title}
-                        <ArrowUpRight size={20} />
-                      </h4>
-                      <p>{project.description}</p>
-                      <span className="mini-link">
-                        PERSONAL PROJECT · WATCH WALKTHROUGH
-                      </span>
-                    </div>
-                  </a>
-                ))}
+                </div>
+                <div id="personal-project-track" className="personal-project-track" ref={projectTrack} tabIndex={0}
+                  onScroll={(event) => { const el = event.currentTarget; setProjectEdges({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 }); }}
+                  onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); moveProjects(event.key === "ArrowLeft" ? -1 : 1); } }}>
+                  {allProjects.map((project, index) => (
+                    <article className="case-card personal-project-card" key={project.title} aria-label={`${index + 1} of ${allProjects.length}: ${project.title}`}>
+                      <div className={`personal-project-visual project-tone-${index % 3}`} aria-hidden="true">
+                        <span>PERSONAL PROJECT / {String(index + 1).padStart(2, "0")}</span>
+                        <strong>{["SHIFT / SYNC", "APEX / LAB", "SOIL / SIGNAL", "PLANE / SIGHT", "TOOLS / TRACK", "TOUCH / GRASS", "MEAL / PLAN"][index]}</strong>
+                        <span>{["Aviation operations", "Race strategy", "Connected hardware", "Aircraft tracking", "Calibration planning", "Digital wellbeing", "Everyday planning"][index]}</span>
+                      </div>
+                      <div className="case-copy">
+                        <h4>{project.title}</h4>
+                        <p>{project.description}</p>
+                        {project.detail && <details className="project-note"><summary>About the prototype <Plus size={17} /></summary><div><p>{project.detail}</p></div></details>}
+                        <a className="prototype-action" href={project.href} target="_blank" rel="noopener noreferrer">{project.action} <ArrowUpRight size={17} /></a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
