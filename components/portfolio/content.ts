@@ -194,3 +194,31 @@ export const employers = [
     stints: [roles[1]],
   },
 ];
+
+
+export const recentPrototypes = [
+  {
+    title: "MRO Shift Handover",
+    description: "An interactive prototype for maintenance teams to carry open work, material delays, and decisions from one shift to the next. Incoming supervisors can acknowledge a handover or challenge it when the facts do not add up.",
+    detail: "Built around traceable source data, fixed handover versions, and review flags when materials information changes. Uses synthetic data, with no live ERP or Skywise connection. An independent project, not an Airbus application.",
+    href: "/prototypes/mro-shift-handover.html",
+    action: "Open interactive prototype",
+    label: "AVIATION · OPERATIONS · PRODUCT DESIGN",
+  },
+  {
+    title: "Apex Race Lab",
+    description: "A race-analysis prototype where fans follow a replay, try a different pit strategy, and compare their call with what happened on track. An opportunity to test the advice I usually offer from the sofa.",
+    detail: "The browser demo covers the 2026 Las Vegas race using recorded OpenF1 data. Strategy outcomes are experimental estimates. The wider local prototype adds a season library and models fitted only on earlier races, with model checks that expose their limitations.",
+    href: "/prototypes/apex-race-lab.html",
+    action: "Try the race replay",
+    label: "SPORTS ANALYTICS · SIMULATION · INTERACTION DESIGN",
+  },
+  {
+    title: "Soil-moisture monitor",
+    description: "An ESP32-based hardware prototype designed to tell me when a potted plant needs water, using a soil sensor, an OLED display, and a buzzer. The plant now has a way to escalate the issue.",
+    detail: "The project combines electronics with a custom 3D-printed enclosure. I revised the lid and component layout after a test print to accommodate the display, breadboard, wiring, and USB connection. The image shows the enclosure design; physical fit checks remain part of the build.",
+    href: "/prototypes/plant-monitor-design.png",
+    action: "View enclosure design",
+    label: "HARDWARE · SENSING · 3D PRINTING",
+  },
+];

@@ -18,6 +18,7 @@ import {
   focusAreas,
   employers,
   personalProjects,
+  recentPrototypes,
 } from "./content";
 
 function ProjectDrawing({ type }: { type: string }) {
@@ -374,12 +375,29 @@ export function Portfolio() {
                   to work.
                 </h3>
                 <p>
-                  Independent projects in aviation, everyday planning, and
-                  focus. Occasionally, the customer is me. That makes the
+                  Independent projects in aviation, sports analytics, hardware,
+                  and everyday planning. Occasionally, the customer is me. That makes the
                   feedback unusually direct.
                 </p>
               </div>
               <div className="experiment-list">
+                {recentPrototypes.map((project, index) => (
+                  <article className="recent-prototype" key={project.title}>
+                    <span className="experiment-number">{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h4>{project.title}</h4>
+                      <p>{project.description}</p>
+                      <details className="project-note">
+                        <summary>About the prototype <Plus size={17} /></summary>
+                        <div><p>{project.detail}</p></div>
+                      </details>
+                      <a className="prototype-action" href={project.href} target="_blank" rel="noopener noreferrer">
+                        {project.action} <ArrowUpRight size={17} />
+                      </a>
+                      <span className="mini-link">{project.label}</span>
+                    </div>
+                  </article>
+                ))}
                 {personalProjects.slice(0, 2).map((project, index) => (
                   <a
                     key={project.title}
@@ -388,7 +406,7 @@ export function Portfolio() {
                     rel="noopener noreferrer"
                   >
                     <span className="experiment-number">
-                      {String(index + 1).padStart(2, "0")}
+                      {String(index + 4).padStart(2, "0")}
                     </span>
                     <div>
                       <h4>
@@ -403,7 +421,7 @@ export function Portfolio() {
                   </a>
                 ))}
                 <article className="touch-grass-project">
-                  <span className="experiment-number">03</span>
+                  <span className="experiment-number">06</span>
                   <div>
                     <h4>Touch Grass</h4>
                     <p>
@@ -445,7 +463,7 @@ export function Portfolio() {
                     rel="noopener noreferrer"
                   >
                     <span className="experiment-number">
-                      {String(index + 4).padStart(2, "0")}
+                      {String(index + 7).padStart(2, "0")}
                     </span>
                     <div>
                       <h4>

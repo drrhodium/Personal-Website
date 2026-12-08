@@ -2264,3 +2264,24 @@ summary::-webkit-details-marker {
     padding-block: 22px;
   }
 }
+
+
+.recent-prototype {
+  display: flex;
+  gap: 22px;
+  padding-block: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.recent-prototype:first-child { padding-top: 0; }
+.recent-prototype > div { min-width: 0; }
+.recent-prototype .prototype-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 13px;
+  margin: 8px 0 14px;
+}
+.recent-prototype .prototype-action:hover { text-decoration: underline; }
+.recent-prototype .mini-link { display: block; }
+.recent-prototype + a { padding-top: 26px; }
