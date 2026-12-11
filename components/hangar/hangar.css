@@ -1,0 +1,291 @@
+/* Hangar desk prototype. Chrome stays out of the way: a name, five words of navigation, a few small chips.
+   Everything else is the room. */
+@font-face{font-family:HangarArchivo;src:url('/hangar/fonts/archivo-expanded.ttf') format('truetype');font-weight:900;font-display:swap}
+@font-face{font-family:HangarTerminal;src:url('/hangar/fonts/vt323.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:HangarTyped;src:url('/hangar/fonts/courier-prime-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:HangarTyped;src:url('/hangar/fonts/courier-prime-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:HangarTyped;src:url('/hangar/fonts/courier-prime-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+.hangar-app{
+  --ground:#07080a;--ink:#efe9dc;--muted:#b9b6ad;--panel:rgba(14,13,17,.68);--line:rgba(255,255,255,.15);--accent:#ffb867;
+  --paper:#e9dcb9;--paper-edge:#b7a379;--paper-ink:#2a261e;--paper-soft:#4a4233;--paper-accent:#8a5a1c;
+  --display:HangarArchivo,"Arial Black",Arial,sans-serif;--osd:HangarTerminal,"VT323",ui-monospace,"Courier New",monospace;
+  --typed:HangarTyped,"Courier Prime","Courier New",ui-monospace,monospace;
+  position:fixed;inset:0;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--typed);isolation:isolate;
+  -webkit-font-smoothing:antialiased}
+.hangar-app *{box-sizing:border-box}
+.hangar-app button,.hangar-app a{-webkit-tap-highlight-color:transparent}
+.hangar-app button{font:inherit;cursor:pointer}
+.hangar-app button:focus-visible,.hangar-app a:focus-visible,.hangar-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hangar-card:focus{outline:none}
+.hangar-app i{font-style:normal;opacity:.6;padding:0 .15em}
+
+/* ---- the room */
+.hangar-scene{position:absolute;inset:0}
+.hangar-scene canvas{display:block;width:100%;height:100%}
+
+/* ---- first frame: a still of the desk, with the loading readout on its monitor. The live room fades in over it. */
+.hangar-still{position:absolute;inset:0;z-index:1;pointer-events:none;container-type:size;
+  --s:var(--still-scale,1);--k:calc(100cqh * var(--s) / 1000);
+  background:var(--ground) url('/hangar/desk-loading.jpg') 50% 50%/auto calc(100% * var(--s)) no-repeat;
+  opacity:1;transition:opacity 1.2s ease .15s}
+.hangar-still.is-out{opacity:0}
+/* --osd-* are measured from the still (see art-source/README-night-shift.md): the monitor glass in thousandths of the image height, from its centre */
+.hangar-osd{position:absolute;left:calc(50% + var(--osd-x,-168) * var(--k));top:calc(50% + var(--osd-y,-20) * var(--k));
+  width:calc(var(--osd-w,334) * var(--k));height:calc(var(--osd-h,211) * var(--k));container-type:size;overflow:hidden;border-radius:calc(2 * var(--k))}
+/* tall screens frame the desk differently, so there the readout glows alone on the dark ground */
+@media(max-aspect-ratio:21/20){
+  .hangar-still{background-image:none}
+  .hangar-osd{left:50%;top:46%;width:min(78vw,420px);height:auto;aspect-ratio:1024/652;transform:translate(-50%,-50%);
+    box-shadow:0 0 0 10px #17191c,0 0 0 12px #2a2d31,0 0 90px 10px rgba(60,120,170,.28)}}
+.hangar-osd-screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:7cqh 5.5cqw 6cqh;
+  font-family:var(--osd);font-size:9.2cqh;line-height:1;color:#d5e4ea;white-space:nowrap;
+  background:radial-gradient(115% 100% at 48% 42%,#1d4a66 0,#143850 55%,#0c2538 100%);
+  text-shadow:0 0 .35em rgba(190,225,255,.35);animation:hangar-flicker 3.1s steps(1) infinite}
+.hangar-osd-screen::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),transparent 34%),repeating-linear-gradient(to bottom,rgba(4,12,24,.28) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 0 8cqh 1cqh rgba(3,10,20,.55)}
+.hangar-osd-screen b{font-weight:400}
+.hangar-osd-top{display:flex;justify-content:space-between;font-size:.78em;color:#9fc0cf}
+.hangar-osd-name{font-family:var(--display);font-weight:900;font-size:1.5em;line-height:1.02;color:#f1ecdc;letter-spacing:0}
+.hangar-osd-meter{display:flex;align-items:center;gap:.6em}
+/* the track: a dashed flight path with a threshold bar at the far end, and a small aircraft that flies it */
+.hangar-osd-meter i{position:relative;display:block;flex:1;height:1.25em;margin-right:.55em;padding:0;opacity:1;
+  background:repeating-linear-gradient(90deg,rgba(241,236,220,.34) 0 .32em,transparent .32em .62em) 0 50%/100% .09em no-repeat}
+.hangar-osd-meter i::after{content:"";position:absolute;right:-.5em;top:18%;width:.1em;height:64%;background:#f1ecdc;box-shadow:.2em 0 0 rgba(241,236,220,.5)}
+.hangar-osd-meter em{position:absolute;left:0;top:50%;height:.11em;margin-top:-.055em;background:#f1ecdc;transition:width .25s linear}
+.hangar-osd-meter svg{position:absolute;top:50%;width:1.7em;height:1.42em;transform:translate(-62%,-50%);fill:#f1ecdc;filter:drop-shadow(0 0 .25em rgba(190,225,255,.5));transition:left .25s linear}
+.hangar-osd-foot{font-size:.72em;color:#9fc0cf}
+@keyframes hangar-flicker{0%,100%{filter:brightness(1)}47%{filter:brightness(.965)}48%{filter:brightness(1.02)}83%{filter:brightness(.98)}}
+
+/* ---- name and navigation */
+.hangar-header{position:absolute;z-index:7;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:19px 24px 46px;
+  background:linear-gradient(rgba(7,8,10,.62),rgba(7,8,10,0));pointer-events:none}
+.hangar-header>*{pointer-events:auto}
+.hangar-name{font-family:var(--display);font-weight:900;font-size:20px;line-height:1.2;letter-spacing:0;text-decoration:none;color:#f6f1e3;padding:4px 0;white-space:nowrap;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hangar-header nav{display:flex;gap:12px}
+.hangar-header button{border:0;background:none;color:var(--ink);font-family:var(--osd);font-size:29px;line-height:1;text-transform:uppercase;letter-spacing:.07em;
+  padding:3px 11px 4px;border-radius:3px;text-shadow:0 1px 12px rgba(0,0,0,.6);transition:color .18s,background .18s}
+.hangar-header button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.hangar-header button[aria-pressed=true]{background:var(--ink);color:#1b1a16;text-shadow:none}
+
+/* ---- contextual help follows the pointer and names the object */
+.hangar-object-hint{position:fixed;z-index:8;pointer-events:none;white-space:nowrap;padding:2px 9px 3px;border-radius:3px;background:var(--ink);color:#1b1a16;
+  font-family:var(--osd);font-size:21px;line-height:1.1;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 18px rgba(0,0,0,.45);animation:hangar-hint-in .14s ease-out both}
+@keyframes hangar-hint-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* ---- small chips, bottom right */
+.hangar-chips{position:absolute;z-index:6;right:20px;bottom:16px;left:20px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;
+  opacity:0;transition:opacity .8s ease .9s}
+.hangar-app.is-ready .hangar-chips,.hangar-loading~.hangar-chips{opacity:1}
+.hangar-chips>*{pointer-events:auto}
+.hangar-keys{margin:0;font-family:var(--osd);font-size:18px;line-height:1;letter-spacing:.04em;color:#e9e4d6;opacity:.82;text-shadow:0 1px 8px #000,0 0 2px #000;pointer-events:none}
+.hangar-chip-row{display:flex;gap:8px;align-items:center}
+/* credit, bottom left. In development Next.js parks its own badge in that corner, so the line steps aside. */
+.hangar-credit{position:absolute;z-index:6;left:22px;bottom:21px;font-family:var(--osd);font-size:17px;line-height:1;letter-spacing:.05em;color:#e9e4d6;text-decoration:none;
+  text-shadow:0 1px 8px #000,0 0 2px #000;opacity:0;transition:opacity .8s ease .9s}
+.hangar-credit.is-dev{left:78px}
+.hangar-app.is-ready .hangar-credit{opacity:.72}
+.hangar-app.is-ready .hangar-credit:hover,.hangar-app.is-ready .hangar-credit:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.hangar-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 15px 1px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  font-family:var(--osd);font-size:19px;line-height:1;letter-spacing:.09em;text-decoration:none;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .18s,border-color .18s}
+.hangar-chip:hover,.hangar-chip[aria-expanded=true]{background:rgba(40,38,46,.86);border-color:rgba(255,255,255,.32)}
+.hangar-chip[aria-pressed=true]{color:var(--accent);border-color:rgba(255,184,103,.45)}
+.hangar-index-wrap{position:relative}
+.hangar-index{position:absolute;right:0;bottom:calc(100% + 10px);min-width:250px;padding:7px;display:grid;gap:2px;border-radius:9px;border:1px solid var(--line);background:rgba(14,13,17,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 60px rgba(0,0,0,.55);animation:hangar-hint-in .16s ease-out both}
+.hangar-index button,.hangar-index a,.hangar-dock button{text-decoration:none;display:flex;align-items:baseline;gap:12px;border:0;background:none;color:var(--ink);font-family:var(--osd);font-size:21px;line-height:1;letter-spacing:.05em;text-transform:uppercase;
+  text-align:left;padding:8px 12px;border-radius:5px;white-space:nowrap}
+.hangar-index small,.hangar-dock small{font-size:.8em;color:var(--accent);opacity:.9}
+.hangar-index button:hover,.hangar-index a:hover{background:rgba(255,255,255,.09)}
+.hangar-index button[aria-pressed=true],.hangar-dock button[aria-pressed=true]{background:var(--ink);color:#1b1a16}
+.hangar-index button[aria-pressed=true] small,.hangar-dock button[aria-pressed=true] small{color:#7a4c10}
+.hangar-dock,.hangar-textlink,.hangar-touch-hint{display:none}
+
+.hangar-loading{position:absolute;z-index:2;top:42%;left:50%;transform:translate(-50%,-50%);padding:22px 26px;max-width:430px;text-align:center;border:1px solid var(--line);border-radius:6px;background:rgba(14,13,17,.9);color:var(--ink);font-size:15px;line-height:1.6}
+
+/* ---- the job card: a section lifted off the desk */
+.hangar-backdrop{position:absolute;inset:0;z-index:5;perspective:1500px;perspective-origin:50% 60%;
+  --card-w:min(640px,47vw);--card-top:84px;--card-bottom:64px;--card-right:34px;
+  --cx:calc(100vw - var(--card-right) - var(--card-w) / 2);--cy:calc(var(--card-top) + (100dvh - var(--card-top) - var(--card-bottom)) / 2)}
+.hangar-card{position:absolute;top:var(--card-top);bottom:var(--card-bottom);right:var(--card-right);width:var(--card-w);display:flex;flex-direction:column;
+  color:var(--paper-ink);border-radius:3px;transform-origin:50% 50%;
+  background:
+    radial-gradient(120% 60% at 18% 0%,rgba(255,244,214,.55),transparent 60%),
+    radial-gradient(90% 50% at 100% 100%,rgba(118,92,48,.16),transparent 70%),
+    repeating-linear-gradient(0deg,transparent 0 30px,rgba(110,92,58,.10) 30px 31px),
+    var(--paper);
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 0 0 1px rgba(120,100,60,.5),0 2px 3px rgba(0,0,0,.35),0 26px 70px rgba(0,0,0,.62),0 60px 120px rgba(0,0,0,.35);
+  animation:hangar-card-lift .9s cubic-bezier(.2,.86,.24,1) both}
+.hangar-backdrop.is-closing .hangar-card{animation:hangar-card-down .38s cubic-bezier(.5,0,.9,.4) both}
+@keyframes hangar-card-lift{
+  0%{opacity:0;transform:translate(calc(var(--from-x,22vw) - var(--cx)),calc(var(--from-y,80vh) - var(--cy))) rotateX(66deg) rotateZ(-11deg) scale(.17)}
+  14%{opacity:1}
+  100%{opacity:1;transform:none}}
+@keyframes hangar-card-down{
+  0%{opacity:1;transform:none}
+  80%{opacity:1}
+  100%{opacity:0;transform:translate(calc((var(--from-x,22vw) - var(--cx)) * .82),calc((var(--from-y,80vh) - var(--cy)) * .82)) rotateX(62deg) rotateZ(-9deg) scale(.24)}}
+.hangar-card-clip{position:absolute;z-index:2;left:50%;top:-13px;width:132px;height:30px;transform:translateX(-50%);border-radius:5px 5px 9px 9px;
+  background:linear-gradient(#7c8187,#3b3f44 46%,#24272b 54%,#4f545a);box-shadow:0 3px 7px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+.hangar-card-clip::after{content:"";position:absolute;left:50%;top:7px;width:44px;height:9px;transform:translateX(-50%);border-radius:5px;background:#15171a;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.18)}
+.hangar-card-head{flex:none;display:grid;grid-template-columns:1fr 1fr 1fr auto;margin:24px 26px 0;border:1.5px solid rgba(60,50,30,.62);border-radius:2px;font-family:var(--osd)}
+.hangar-card-head>div{padding:7px 12px 6px;border-right:1.5px solid rgba(60,50,30,.62);min-width:0}
+.hangar-card-head span{display:block;font-size:14px;line-height:1;letter-spacing:.14em;color:var(--paper-accent)}
+.hangar-card-head strong{display:block;margin-top:2px;font-weight:400;font-size:25px;line-height:1;letter-spacing:.06em;white-space:nowrap}
+.hangar-card-head button{border:0;background:rgba(60,50,30,.9);color:#f3e9cf;font-family:var(--osd);font-size:20px;letter-spacing:.1em;padding:0 16px;white-space:nowrap;transition:background .18s}
+.hangar-card-head button:hover{background:#15130f}
+.hangar-card-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 30px 26px;scrollbar-width:thin;scrollbar-color:rgba(60,50,30,.45) transparent}
+.hangar-card-body>*{animation:hangar-ink-in .5s ease .34s both}
+@keyframes hangar-ink-in{from{opacity:0}to{opacity:1}}
+.hangar-eyebrow{margin:0 0 8px!important;font-family:var(--osd)!important;font-size:18px!important;line-height:1.1!important;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-accent)!important}
+.hangar-card h2{margin:0 0 20px;font-family:var(--display);font-weight:900;font-size:clamp(26px,2.5vw,36px);line-height:1.02;letter-spacing:-.005em;text-transform:uppercase;color:#1c1913}
+.hangar-card h3{margin:0 0 10px;font-family:var(--typed);font-weight:700;font-size:20px;line-height:1.3;color:#1c1913}
+.hangar-card h4{margin:16px 0 3px;font-family:var(--osd);font-weight:400;font-size:20px;line-height:1.1;letter-spacing:.09em;text-transform:uppercase;color:#1c1913}
+.hangar-card p,.hangar-card li{margin:0 0 11px;font-size:15.5px;line-height:1.62;color:var(--paper-soft)}
+.hangar-card ul{margin:0;padding-left:20px;list-style:square}
+.hangar-card li::marker{color:var(--paper-accent)}
+.hangar-card article{padding:20px 0 8px;border-top:1.5px dashed rgba(60,50,30,.38)}
+.hangar-card article:first-of-type{margin-top:4px}
+.hangar-about{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;margin-bottom:6px}
+.hangar-about img{width:150px;height:auto;aspect-ratio:3/4;object-fit:cover;padding:6px 6px 22px;background:#f6f0df;box-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 18px rgba(60,45,20,.3);transform:rotate(-1.6deg)}
+.hangar-sector{margin:14px 0 20px;padding:12px 15px;border:1.5px solid rgba(60,50,30,.5);font-family:var(--osd);font-size:20px;line-height:1.2;letter-spacing:.04em;color:#1c1913}
+.hangar-sector p{margin:6px 0 0;font-family:var(--typed);font-size:14px;letter-spacing:0}
+.hangar-period{margin:0 0 8px!important;font-family:var(--osd)!important;font-size:19px!important;line-height:1.1!important;letter-spacing:.07em;color:var(--paper-accent)!important}
+.hangar-photo{display:block;width:100%;max-height:300px;object-fit:cover;object-position:center 32%;margin:0 0 18px;padding:7px;background:#f6f0df;box-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 18px rgba(60,45,20,.28)}
+.hangar-photo.is-tall{max-height:none;height:min(54vh,440px);object-fit:contain;object-position:center;background:#e6dfcc}
+.hangar-figure{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center top;margin:8px 0 14px;border:1.5px solid rgba(60,50,30,.5);background:#e6dfcc}
+.hangar-figure.is-tall{object-fit:contain}
+.hangar-card .hangar-drawing{margin:8px 0 14px;border:1.5px solid rgba(60,50,30,.5);background:#e6dfcc;color:var(--paper-ink)}
+.hangar-drawing svg.project-drawing{display:block;position:static;inset:auto;width:100%;height:auto;max-height:250px;margin:0;transform:none;opacity:1;color:inherit}
+.hangar-drawing figcaption{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-top:1.5px solid rgba(60,50,30,.5);font-family:var(--osd);font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.hangar-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+.hangar-card article .hangar-tags li{margin:0;padding:4px 9px;border:1.5px solid rgba(60,50,30,.5);font-size:12px;letter-spacing:.04em;text-transform:uppercase;list-style:none}
+.hangar-card article .hangar-tags li::before,.hangar-card article .hangar-tags li::marker{content:none;display:none}
+.hangar-card.is-form .hangar-drawing{background:#f4f2ea;border-color:var(--form-line);color:var(--form-ink)}
+.hangar-card.is-form .hangar-drawing figcaption{border-top-color:var(--form-line);font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.08em}
+.hangar-card.is-form .hangar-tags li{border-color:var(--form-line);font-family:var(--sans);font-size:10.5px;font-weight:700}
+.hangar-summary em{font-style:italic;font-family:inherit;color:inherit!important;-webkit-text-fill-color:currentColor;background:none}
+.hangar-note{font-size:13px!important;color:#6a5e48!important}
+.hangar-project-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--osd);font-size:22px;letter-spacing:.08em;color:var(--paper-accent)}
+.hangar-project-controls button{width:46px;height:34px;border:0;border-radius:2px;background:rgba(60,50,30,.9);color:#f3e9cf;font-family:var(--typed);font-size:17px;transition:background .18s}
+.hangar-project-controls button:hover,.hangar-primary:hover{background:#15130f}
+.hangar-project{min-height:230px;animation:hangar-ink-in .3s ease both!important}
+.hangar-project h3{font-size:23px}
+.hangar-detail{font-size:13.5px!important;line-height:1.58!important;color:#6a5e48!important}
+.hangar-primary{display:inline-flex;align-items:center;gap:10px;margin:6px 0 12px;padding:9px 15px 8px;border-radius:2px;background:rgba(60,50,30,.9);color:#f3e9cf;font-family:var(--osd);font-size:21px;line-height:1;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .18s}
+.hangar-project-index{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;padding-top:16px;border-top:1.5px dashed rgba(60,50,30,.38)}
+.hangar-project-index button{border:1.5px solid rgba(60,50,30,.5);border-radius:2px;background:none;color:var(--paper-ink);font-family:var(--osd);font-size:18px;line-height:1;letter-spacing:.05em;padding:6px 10px 5px}
+.hangar-project-index button:hover{background:rgba(60,50,30,.12)}
+.hangar-project-index button[aria-pressed=true]{background:rgba(60,50,30,.9);color:#f3e9cf}
+.hangar-contact{display:grid;gap:9px;margin-top:20px}
+.hangar-contact a{display:flex;justify-content:space-between;align-items:center;padding:13px 16px 11px;border:1.5px solid rgba(60,50,30,.55);border-radius:2px;color:#1c1913;text-decoration:none;font-family:var(--osd);font-size:25px;line-height:1;letter-spacing:.08em;text-transform:uppercase;transition:background .18s,color .18s}
+.hangar-contact a b{font-family:var(--typed);font-weight:400;font-size:18px}
+.hangar-contact a:hover{background:rgba(60,50,30,.9);color:#f3e9cf}
+.hangar-card-foot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1.5px solid rgba(60,50,30,.5)}
+.hangar-card-foot button{display:grid;gap:3px;border:0;background:none;padding:4px 2px;color:#1c1913;font-family:var(--osd);font-size:21px;line-height:1;letter-spacing:.05em;text-transform:uppercase;text-align:left}
+.hangar-card-foot button:last-child{text-align:right}
+.hangar-card-foot span{font-size:.82em;letter-spacing:.12em;color:var(--paper-accent)}
+.hangar-card-foot button:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---- the maintenance-form version of the card (default). ?card=paper shows the ruled-paper version above instead. */
+.hangar-card.is-form{--form-ink:#151515;--form-line:#1b1b1b;--sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;color:var(--form-ink);
+  background:radial-gradient(130% 70% at 20% 0%,#fffefa,transparent 62%),radial-gradient(90% 50% at 100% 100%,rgba(90,80,60,.10),transparent 70%),#f3f1ea}
+.hangar-form{flex:none;margin:26px 22px 0;border:1.5px solid var(--form-line);font-family:var(--sans)}
+.hangar-form>*+*{border-top:1.5px solid var(--form-line)}
+.hangar-form-top{display:grid;grid-template-columns:118px 1fr 128px}
+.hangar-form-top>*+*{border-left:1.5px solid var(--form-line)}
+.hangar-form-mark{display:flex;align-items:center;gap:7px;padding:9px 8px}
+.hangar-form-mark img{display:block;width:38px;height:38px;border-radius:8px}
+.hangar-form-mark b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#1c2f4a;color:#f3f1ea;font-family:var(--display);font-weight:900;font-size:14px}
+.hangar-form-mark span{font-size:9.5px;font-weight:700;line-height:1.15;letter-spacing:.02em;text-transform:uppercase}
+.hangar-form-title{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.hangar-form-title strong{font-size:19px;font-weight:800;letter-spacing:.03em}
+.hangar-form-title i{display:block;width:62%;height:17px;padding:0;opacity:1;
+  background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 3px,#111 3px 4px,transparent 4px 7px,#111 7px 10px,transparent 10px 11px,#111 11px 12px,transparent 12px 14px,#111 14px 17px,transparent 17px 19px)}
+.hangar-form-close{display:flex;flex-direction:column}
+.hangar-form-close span{padding:6px 8px 5px;font-size:10.5px;font-weight:700;text-align:center}
+.hangar-form-close button{flex:1;border:0;border-top:1.5px solid var(--form-line);background:#151515;color:#f3f1ea;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;transition:background .18s}
+.hangar-form-close button:hover{background:#3a3a3a}
+.hangar-form-code{padding:4px 8px;text-align:center;font-family:var(--osd);font-size:19px;line-height:1.1;letter-spacing:.12em}
+.hangar-form-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-areas:"a a b b" "c c d e" "f g h h"}
+.hangar-form-grid>div{min-width:0;padding:5px 9px 7px;border-right:1.5px solid var(--form-line);border-bottom:1.5px solid var(--form-line)}
+.hangar-form-grid .hf-a{grid-area:a}.hangar-form-grid .hf-b{grid-area:b}.hangar-form-grid .hf-c{grid-area:c}.hangar-form-grid .hf-d{grid-area:d}
+.hangar-form-grid .hf-e{grid-area:e}.hangar-form-grid .hf-f{grid-area:f}.hangar-form-grid .hf-g{grid-area:g}.hangar-form-grid .hf-h{grid-area:h}
+.hangar-form-grid .hf-b,.hangar-form-grid .hf-e,.hangar-form-grid .hf-h{border-right:0}
+.hangar-form-grid .hf-f,.hangar-form-grid .hf-g,.hangar-form-grid .hf-h{border-bottom:0}
+.hangar-form-grid span{display:block;font-size:10.5px;font-weight:700;line-height:1.3}
+.hangar-form-grid b{display:block;margin-top:5px;font-size:13px;font-weight:400;line-height:1.2;letter-spacing:.01em;text-transform:uppercase}
+.hangar-form-grid u{text-decoration:none;border-bottom:1.5px solid var(--form-line)}
+.hangar-card.is-form h2{margin:5px 0 0;font-family:var(--sans);font-weight:800;font-size:clamp(17px,1.5vw,21px);line-height:1.1;letter-spacing:.01em;color:var(--form-ink)}
+.hangar-card.is-form .hangar-card-body{margin:0 22px 22px;padding:9px 12px 12px;border:1.5px solid var(--form-line);border-top:0;font-family:var(--sans)}
+.hangar-form-label{margin:0 0 8px!important;font-family:var(--sans)!important;font-size:10.5px!important;font-weight:700;line-height:1.3!important;color:var(--form-ink)!important}
+.hangar-card.is-form p,.hangar-card.is-form li{font-family:var(--sans);font-size:14px;line-height:1.5;color:#262626;margin-bottom:9px}
+.hangar-card.is-form h3{font-family:var(--sans);font-weight:700;font-size:15px;line-height:1.3;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.01em;color:var(--form-ink);margin-bottom:8px}
+.hangar-card.is-form h4{font-family:var(--sans);font-weight:700;font-size:12.5px;letter-spacing:.02em;text-transform:none;color:var(--form-ink);margin:12px 0 3px}
+.hangar-card.is-form .hangar-eyebrow{font-family:var(--sans)!important;font-size:10.5px!important;font-weight:700;letter-spacing:.06em;color:#4b4b4b!important;margin-bottom:5px!important}
+.hangar-card.is-form .hangar-period{font-family:var(--sans)!important;font-size:12.5px!important;font-weight:700;letter-spacing:.01em;color:#4b4b4b!important}
+.hangar-card.is-form article{padding:13px 0 4px;border-top:1.5px solid var(--form-line)}
+.hangar-card.is-form li::marker{color:var(--form-ink)}
+.hangar-card.is-form .hangar-sector{border:1.5px solid var(--form-line);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.01em;padding:9px 11px;margin:12px 0 14px}
+.hangar-card.is-form .hangar-sector p{font-family:var(--sans);font-weight:400;font-size:12.5px;margin:4px 0 0}
+.hangar-card.is-form .hangar-about{grid-template-columns:156px 1fr;gap:18px}
+.hangar-card.is-form .hangar-about img{width:156px;padding:0;border:1.5px solid var(--form-line);box-shadow:none;transform:none;background:none}
+.hangar-card.is-form .hangar-photo{padding:0;border:1.5px solid var(--form-line);box-shadow:none;background:none;margin-bottom:14px}
+.hangar-card.is-form .hangar-project-controls{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--form-ink)}
+.hangar-card.is-form .hangar-project-controls button,.hangar-card.is-form .hangar-primary{background:#151515;color:#f3f1ea;border-radius:0}
+.hangar-card.is-form .hangar-project-controls button:hover,.hangar-card.is-form .hangar-primary:hover{background:#3a3a3a}
+.hangar-card.is-form .hangar-primary{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;padding:10px 14px}
+.hangar-card.is-form .hangar-photo.is-tall,.hangar-card.is-form .hangar-figure{background:#eceae2;border-color:var(--form-line)}
+.hangar-card.is-form .hangar-note{font-size:12px!important;color:#555!important}
+.hangar-card.is-form .hangar-detail{font-size:12.5px!important;color:#555!important}
+.hangar-card.is-form .hangar-project-index{border-top:1.5px solid var(--form-line);gap:0;padding-top:0;margin-top:12px;display:grid;grid-template-columns:1fr 1fr}
+.hangar-card.is-form .hangar-project-index button{border:0;border-bottom:1.5px solid var(--form-line);border-radius:0;font-family:var(--sans);font-size:12.5px;text-align:left;padding:8px 9px;color:var(--form-ink)}
+.hangar-card.is-form .hangar-project-index button:nth-child(odd){border-right:1.5px solid var(--form-line)}
+.hangar-card.is-form .hangar-project-index button[aria-pressed=true]{background:#151515;color:#f3f1ea}
+.hangar-card.is-form .hangar-contact{gap:0;border:1.5px solid var(--form-line);margin-top:14px}
+.hangar-card.is-form .hangar-contact a{border:0;border-radius:0;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.05em;padding:13px 12px;color:var(--form-ink)}
+.hangar-card.is-form .hangar-contact a+a{border-top:1.5px solid var(--form-line)}
+.hangar-card.is-form .hangar-contact a:hover{background:#151515;color:#f3f1ea}
+.hangar-card.is-form .hangar-card-foot{border-top:1.5px solid var(--form-line);margin-top:16px;padding-top:10px}
+.hangar-card.is-form .hangar-card-foot button{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--form-ink)}
+.hangar-card.is-form .hangar-card-foot span{font-size:10.5px;letter-spacing:.06em;color:#4b4b4b}
+.hangar-form-foot{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0!important;padding-top:8px;border-top:1.5px solid var(--form-line);font-size:10.5px!important;line-height:1.3!important;color:var(--form-ink)!important}
+.hangar-form-foot span:first-child{font-weight:700}
+
+/* ---- medium widths */
+@media(max-width:1100px){
+  .hangar-header button{font-size:25px;padding:3px 8px 4px}.hangar-header nav{gap:6px}.hangar-name{font-size:17px}
+  .hangar-backdrop{--card-w:min(560px,54vw);--card-right:20px}
+  .hangar-keys{display:none}}
+/* ---- phones: the card becomes a sheet, the index becomes a row of chips */
+@media(max-width:700px){
+  .hangar-header{flex-direction:column;gap:8px;padding:15px 14px 30px;background:linear-gradient(rgba(7,8,10,.86),rgba(7,8,10,0))}
+  .hangar-name{font-size:clamp(10px,3.15vw,16px);max-width:calc(100% - 112px)}.hangar-header nav{gap:0;flex-wrap:nowrap;margin-left:-6px;white-space:nowrap}.hangar-header button{font-size:min(22px,calc((100vw - 68px) / 17));padding:3px 5px 4px}
+  .hangar-textlink{display:block;position:absolute;right:14px;top:13px;padding:3px 9px 2px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-family:var(--osd);font-size:16px;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+  .hangar-touch-hint{display:block;position:absolute;z-index:6;left:14px;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));margin:0;font-family:var(--osd);font-size:17px;letter-spacing:.05em;color:#e9e4d6;text-shadow:0 1px 8px #000,0 0 2px #000;text-transform:uppercase;pointer-events:none;animation:hangar-hint-in .6s ease 1.2s both}
+  .hangar-app.is-reading .hangar-credit{opacity:0;pointer-events:none}
+  .hangar-chips{display:none}
+  .hangar-credit,.hangar-credit.is-dev{left:14px;bottom:calc(64px + env(safe-area-inset-bottom));font-size:15px}
+  .hangar-dock{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;gap:6px;padding:26px 12px calc(12px + env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none;
+    background:linear-gradient(rgba(7,8,10,0),rgba(7,8,10,.9) 55%)}
+  .hangar-dock::-webkit-scrollbar{display:none}
+  .hangar-dock button,.hangar-dock a{flex:none;gap:8px;font-size:19px;padding:8px 13px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .hangar-dock a{display:flex;align-items:baseline;color:var(--ink);font-family:var(--osd);line-height:1;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+  .hangar-object-hint{display:none}
+  .hangar-backdrop{--card-w:calc(100vw - 20px);--card-top:88px;--card-bottom:calc(70px + env(safe-area-inset-bottom));--card-right:10px;background:rgba(7,8,10,.35)}
+  .hangar-card-head{grid-template-columns:1fr 1fr auto;margin:22px 16px 0}.hangar-card-head>div:nth-child(2){display:none}.hangar-card-head strong{font-size:22px}
+  .hangar-card-body{padding:18px 18px 22px}
+  .hangar-form{margin:24px 12px 0}.hangar-card.is-form .hangar-card-body{margin:0 12px 14px}
+  .hangar-form-top{grid-template-columns:92px 1fr 96px}.hangar-form-mark span{display:none}
+  .hangar-form-grid{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b b" "c d" "e f" "g h"}
+  .hangar-form-grid>div{border-right:0!important;border-bottom:1.5px solid var(--form-line)!important}.hangar-form-grid .hf-c,.hangar-form-grid .hf-e,.hangar-form-grid .hf-g{border-right:1.5px solid var(--form-line)!important}.hangar-form-grid .hf-g,.hangar-form-grid .hf-h{border-bottom:0!important}
+  .hangar-card p,.hangar-card li{font-size:15px}
+  .hangar-about{grid-template-columns:1fr}.hangar-about img{width:132px}}
+/* ---- a phone held sideways: the desktop layout, with the card given the little height there is */
+@media(max-height:520px) and (min-width:701px){
+  .hangar-backdrop{--card-top:58px;--card-bottom:52px}
+  .hangar-app.is-reading .hangar-credit{opacity:0;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){
+  .hangar-card,.hangar-backdrop.is-closing .hangar-card,.hangar-card-body>*,.hangar-object-hint,.hangar-index,.hangar-osd-screen{animation:none!important}
+  .hangar-still,.hangar-chips,.hangar-header button,.hangar-osd-meter em,.hangar-osd-meter svg{transition:none}}

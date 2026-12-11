@@ -19,75 +19,9 @@ import {
   caseStudies,
   focusAreas,
   employers,
-  personalProjects,
-  recentPrototypes,
+  projects,
 } from "./content";
-
-function ProjectDrawing({ type }: { type: string }) {
-  return (
-    <svg
-      viewBox="0 0 480 300"
-      aria-hidden="true"
-      fill="none"
-      className="project-drawing"
-    >
-      <g stroke="currentColor" strokeWidth="1.1">
-        {type === "evtol" ? (
-          <g>
-            <path d="M70 208H406M105 223H377" opacity=".25" />
-            <path
-              d="M152 153C172 123 218 122 270 136L325 168 363 178 355 189H183L130 174 152 153Z"
-              fill="currentColor"
-              fillOpacity=".05"
-            />
-            <path d="M207 135L199 162H291L265 142M233 134V162M196 183L181 207M305 184L320 207M150 155L133 109M167 153L199 104M288 155L303 109M312 164L359 123M104 109H164M169 104H229M273 109H333M329 123H389" />
-            <ellipse cx="133" cy="109" rx="38" ry="6" />
-            <ellipse cx="199" cy="104" rx="38" ry="6" />
-            <ellipse cx="303" cy="109" rx="38" ry="6" />
-            <ellipse cx="359" cy="123" rx="38" ry="6" />
-            <path d="M120 242H368M120 236V248M368 236V248" opacity=".35" />
-          </g>
-        ) : type === "engine" ? (
-          <g>
-            <ellipse cx="173" cy="149" rx="69" ry="88" />
-            <ellipse cx="173" cy="149" rx="54" ry="72" />
-            <ellipse cx="173" cy="149" rx="14" ry="20" />
-            {Array.from({ length: 12 }, (_, i) => (
-              <path
-                key={i}
-                d="M173 127Q187 101 180 79"
-                transform={`rotate(${i * 30} 173 149)`}
-              />
-            ))}
-            <path d="M173 61L331 81Q373 98 373 149Q373 200 331 217L173 237M226 63Q283 148 226 233M262 71Q316 149 262 229M302 78Q344 149 302 222" />
-            <path d="M284 61V36H370M302 237V262H382M85 149H45" opacity=".5" />
-            <circle cx="370" cy="36" r="3" />
-            <circle cx="382" cy="262" r="3" />
-          </g>
-        ) : (
-          <g>
-            <rect
-              x="198"
-              y="109"
-              width="91"
-              height="81"
-              rx="5"
-              fill="currentColor"
-              fillOpacity=".05"
-            />
-            <rect x="60" y="57" width="66" height="46" rx="3" />
-            <rect x="60" y="202" width="66" height="46" rx="3" />
-            <rect x="356" y="57" width="66" height="46" rx="3" />
-            <rect x="356" y="202" width="66" height="46" rx="3" />
-            <path d="M126 80H158V133H198M126 225H158V165H198M289 133H324V80H356M289 165H324V225H356M221 135H267M221 148H257M221 161H248" />
-            <circle cx="158" cy="133" r="3" />
-            <circle cx="324" cy="165" r="3" />
-          </g>
-        )}
-      </g>
-    </svg>
-  );
-}
+import { ProjectDrawing } from "./project-drawing";
 
 export function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -95,19 +29,8 @@ export function Portfolio() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const projectTrack = useRef<HTMLDivElement>(null);
   const [projectEdges, setProjectEdges] = useState({ start: true, end: false });
-  const allProjects = [
-    ...recentPrototypes,
-    ...personalProjects.slice(0, 2).map(project => ({ ...project, detail: "", action: "Watch walkthrough", label: "PERSONAL PROJECT · SOFTWARE PROTOTYPE" })),
-    {
-      title: "Touch Grass",
-      description: "A personal focus-device prototype pairing an NFC tag, a 3D-printed enclosure, and an iPhone app to manage distracting apps. A small physical reminder that not every notification deserves a meeting.",
-      detail: "Designed around a tap-to-toggle interaction using Apple Shortcuts and Screen Time. The project includes the iOS app and a custom enclosure for the NFC tag.",
-      href: "/touch-grass.webp",
-      action: "View enclosure design",
-      label: "HARDWARE · iOS PROTOTYPE",
-    },
-    ...personalProjects.slice(2).map(project => ({ ...project, detail: "", action: "Watch walkthrough", label: "PERSONAL PROJECT · MEAL PLANNING" })),
-  ];
+  const allProjects = projects;
+  const projectCount = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][allProjects.length] ?? String(allProjects.length);
   function moveProjects(direction: number) {
     const track = projectTrack.current;
     if (!track) return;
@@ -118,6 +41,7 @@ export function Portfolio() {
     ["Work", "#work"],
     ["Experience", "#experience"],
     ["Outside work", "#outside-work"],
+    ["3D version", "/"],      // back to the interactive desk, which is the home page
   ];
 
   return (
@@ -349,11 +273,7 @@ export function Portfolio() {
                     </div>
                     <ProjectDrawing type={study.visual} />
                     <div className="case-visual-bottom">
-                      {study.visual === "evtol"
-                        ? "ADVANCED AIR MOBILITY"
-                        : study.visual === "ai"
-                          ? "AI & AFTERSALES"
-                          : "CONNECTED OPERATIONS"}
+                      {study.visualLabel}
                       <span>↗</span>
                     </div>
                   </div>
@@ -376,8 +296,10 @@ export function Portfolio() {
                         <p>{study.problem}</p>
                         <h4>My contribution</h4>
                         <p>{study.work}</p>
-                        <h4>What changed</h4>
-                        <p>{study.result}</p>
+                        {study.result && <>
+                          <h4>What changed</h4>
+                          <p>{study.result}</p>
+                        </>}
                         <ul className="tags">
                           {study.tags.map((tag) => (
                             <li key={tag}>{tag}</li>
@@ -405,7 +327,7 @@ export function Portfolio() {
               </div>
               <div className="personal-carousel" role="region" aria-roledescription="carousel" aria-label="Personal projects">
                 <div className="project-carousel-controls">
-                  <p>Seven projects. Different kinds of curiosity.</p>
+                  <p>{projectCount} projects. Different kinds of curiosity.</p>
                   <div>
                     <button type="button" aria-label="Previous personal project" aria-controls="personal-project-track" disabled={projectEdges.start} onClick={() => moveProjects(-1)}><ChevronLeft size={20} /></button>
                     <button type="button" aria-label="Next personal project" aria-controls="personal-project-track" disabled={projectEdges.end} onClick={() => moveProjects(1)}><ChevronRight size={20} /></button>
@@ -418,8 +340,8 @@ export function Portfolio() {
                     <article className="case-card personal-project-card" key={project.title} aria-label={`${index + 1} of ${allProjects.length}: ${project.title}`}>
                       <div className={`personal-project-visual project-tone-${index % 3}`} aria-hidden="true">
                         <span>PERSONAL PROJECT / {String(index + 1).padStart(2, "0")}</span>
-                        <strong>{["SHIFT / SYNC", "APEX / LAB", "SOIL / SIGNAL", "PLANE / SIGHT", "TOOLS / TRACK", "TOUCH / GRASS", "MEAL / PLAN"][index]}</strong>
-                        <span>{["Aviation operations", "Race strategy", "Connected hardware", "Aircraft tracking", "Calibration planning", "Digital wellbeing", "Everyday planning"][index]}</span>
+                        <strong>{project.mark}</strong>
+                        <span>{project.theme}</span>
                       </div>
                       <div className="case-copy">
                         <h4>{project.title}</h4>

@@ -87,13 +87,33 @@ export const personalProjects = [
   },
 ];
 
-export const caseStudies = [
+// Client engagements, in the order they are shown. `visual` names a line drawing in project-drawing.tsx.
+// Customers are described, never named. `result` is left out where the outcome is not ours to state.
+export type CaseStudy = { number: string; category: string; title: string; client: string; visual: string; visualLabel: string; intro: string; problem: string; work: string; result?: string; tags: string[] };
+export const caseStudies: CaseStudy[] = [
   {
     number: "01",
+    category: "MRO · ERP implementation",
+    title: "One ERP for an MRO, from hangar entry to delivery.",
+    client: "North American MRO organization",
+    visual: "mro",
+    visualLabel: "MAINTENANCE & SUPPLY CHAIN",
+    intro:
+      "An ERP implementation covering maintenance and supply chain, managed and solutioned from start to finish.",
+    problem:
+      "The organization depended on several third-party IT solutions and wanted one ERP system for all its needs.",
+    work: "I was the project manager, and handled the solutioning and implementation for the maintenance and supply chain parts of the program.",
+    result:
+      "Aircraft turnaround time came down, from the moment an aircraft enters the hangar to its delivery back to the customer. Revenue leakage was reduced, customer SLAs improved, and a single ERP replaced the dependence on third-party IT solutions.",
+    tags: ["Project management", "Maintenance & supply chain", "ERP implementation"],
+  },
+  {
+    number: "02",
     category: "eVTOL · ERP selection & delivery",
     title: "Building the operational foundation for an eVTOL startup.",
     client: "German eVTOL startup",
     visual: "evtol",
+    visualLabel: "ADVANCED AIR MOBILITY",
     intro:
       "An ERP journey covering operational assessment, requirements, vendor selection, and implementation.",
     problem:
@@ -104,11 +124,12 @@ export const caseStudies = [
     tags: ["Requirements discovery", "Vendor selection", "Implementation"],
   },
   {
-    number: "02",
+    number: "03",
     category: "Automotive · AI & aftersales",
     title: "Finding practical uses for AI in aftersales operations.",
     client: "Global automotive OEM",
     visual: "ai",
+    visualLabel: "AI & AFTERSALES",
     intro:
       "An AI roadmap and a GenAI chatbot for aftersales defect resolution.",
     problem:
@@ -119,11 +140,56 @@ export const caseStudies = [
     tags: ["Use-case prioritization", "AI roadmap", "Aftersales support"],
   },
   {
-    number: "03",
+    number: "04",
+    category: "Defense MRO · ERP transformation",
+    title: "Moving a defense MRO from legacy systems to a new ERP.",
+    client: "Indian defense MRO major",
+    visual: "defense",
+    visualLabel: "DEFENSE MAINTENANCE",
+    intro:
+      "An ERP transformation for a defense maintenance organization, replacing its legacy systems.",
+    problem:
+      "The organization was moving from a legacy system to a new ERP, with requirements specific to defense that the product had to be shaped around.",
+    work: "As the ERP consultant, I gathered requirements, helped with the integrations and the move from the legacy system, and worked on enhancements and customizations of the ERP product for defense requirements. I worked directly with the customer throughout.",
+    tags: ["Requirements gathering", "Integrations", "Legacy to ERP", "Customization"],
+  },
+  {
+    number: "05",
+    category: "Avionics · Data migration",
+    title: "Running a data migration across four regions.",
+    client: "North American avionics major",
+    visual: "migration",
+    visualLabel: "DATA MIGRATION",
+    intro:
+      "A data migration across multiple IT systems, for a company with bases in North America, Europe, Asia, and Australia.",
+    problem:
+      "Data had to be moved across multiple IT systems for an organization with offices on four continents.",
+    work: "I was the project manager for the entire project, leading a team of 40+ technical and functional consultants. I was also the face of the project to the customer, with weekly calls and a lot of coordination to keep it running smoothly.",
+    tags: ["Project management", "Data migration", "40+ consultants", "Customer coordination"],
+  },
+  {
+    number: "06",
+    category: "Specialty aircraft · AI & warranty",
+    title: "Finding warranty leakage, and scoring the dealers behind it.",
+    client: "North American specialty aircraft major",
+    visual: "audit",
+    visualLabel: "WARRANTY & DEALERS",
+    intro:
+      "A warranty audit and dealer performance scoring exercise, delivered as an AI tool and dashboards.",
+    problem:
+      "Revenue was leaking through warranty. Some dealers were making fraudulent claims, and others were not handling warranty claims properly.",
+    work: "As the business consultant, I worked with the customer to understand where the leakage was happening. I then built an AI tool and dashboards that read the history of warranty claims and score the performance of each dealer, and a second tool for the audit process itself.",
+    result:
+      "Dealers whose score falls below the threshold now go through an audit.",
+    tags: ["Warranty audit", "Dealer scoring", "AI tool", "Dashboards"],
+  },
+  {
+    number: "07",
     category: "Manufacturing · Technology strategy",
     title: "Making a fragmented technology landscape easier to work with.",
     client: "Global energy OEM",
     visual: "systems",
+    visualLabel: "CONNECTED OPERATIONS",
     intro:
       "A project and service management platform assessment for operations in Europe.",
     problem:
@@ -181,23 +247,43 @@ export const roles = [
   },
 ];
 
-// Group repeat employment under one company while preserving each stint's dates.
+// Where Rohith has worked. One entry per company; the wording is his own account of each role (December 2026).
 export const employers = [
   {
     company: "Ramco Systems",
     context: "Aviation enterprise software",
     stints: [{
-      ...roles[0],
       role: "Solution Lead",
       period: "JUN 2015 - MAY 2022 · MAR 2026 - PRESENT",
+      current: true,
       summary: "Experience across the aviation customer lifecycle, from product demonstrations and deal closure to implementation, AI use cases, and team leadership.",
-      details: [...roles[0].details, ...roles[2].details],
+      details: [
+        "Build and prototype AI use cases, present them to customers, and take them forward into proofs of concept and pilot projects.",
+        "Lead customer workshops and implementations for MROs, airline operators, and business jet operators.",
+        "Run product demonstrations for customers to grow adoption of the aviation ERP software across air taxi, MRO, business jets, and commercial aerospace clients.",
+        "Contribute to the ERP product itself, scoping and launching custom features based on customer needs.",
+        "Have worked from Chennai, Munich, and Madrid, with customers across EMEA and North America.",
+        "Generate leads at industry events, and present at webinars and conferences.",
+      ],
     }],
   },
   {
     company: "Tech Mahindra",
     context: "Business consulting · Manufacturing & aftermarket",
-    stints: [roles[1]],
+    stints: [{
+      role: "Business Consultant",
+      period: "MAY 2022 - MAR 2026",
+      current: false,
+      summary: "Consulting and account ownership for manufacturing OEMs, tier-1 suppliers, and aftermarket businesses.",
+      details: [
+        "Owned post-sale relationships across implementations, renewals, and expansions, as client partner for customers across geographies.",
+        "Delivered strategy consulting and built AI use cases.",
+        "Built GTM playbooks, sales playbooks, and pitch decks.",
+        "Presented our own and partner solutions to customers to drive adoption.",
+        "Worked within the implementation team, building tools and dashboards for aviation customers.",
+        "Covered the manufacturing verticals, mainly aerospace and defense, automotive, and discrete manufacturing.",
+      ],
+    }],
   },
 ];
 
@@ -227,4 +313,38 @@ export const recentPrototypes = [
     action: "View enclosure design",
     label: "HARDWARE · SENSING · 3D PRINTING",
   },
+];
+
+// Personal projects, in the order both versions of the site show them. The first three are the ones the hangar's
+// monitor names. `mark` and `theme` are the big type on the text version's cards; `image` is the figure on the
+// hangar's task cards.
+export type Project = { title: string; description: string; detail?: string; href: string; action: string; label: string; mark: string; theme: string; image?: string; imageAlt?: string; tall?: boolean };
+const find = (title: string): Omit<Project, 'mark' | 'theme'> => ({ action: "Watch walkthrough", label: "", ...[...recentPrototypes, ...personalProjects].find(p => p.title === title)! });
+export const projects: Project[] = [
+  { ...find("MRO Shift Handover"), mark: "SHIFT / SYNC", theme: "Aviation operations", image: "/hangar/projects/mro-shift-handover.jpg", imageAlt: "The hangar overview screen of the MRO Shift Handover prototype" },
+  { ...find("PlaneSight Tracker"), action: "Watch walkthrough", label: "PERSONAL PROJECT · SOFTWARE PROTOTYPE", mark: "PLANE / SIGHT", theme: "Aircraft tracking", image: "/planesight-tracker-map.jpg", imageAlt: "A world map with aircraft and location pins" },
+  { ...find("Parts & tools calibration tracker"), action: "Watch walkthrough", label: "PERSONAL PROJECT · SOFTWARE PROTOTYPE", mark: "TOOLS / TRACK", theme: "Calibration planning", image: "/parts-calibration-tools.jpg", imageAlt: "A micrometer being calibrated on a bench" },
+  { ...find("Soil-moisture monitor"), mark: "SOIL / SIGNAL", theme: "Connected hardware", image: "/hangar/projects/soil-monitor.jpg", imageAlt: "The soil-moisture monitor on test beside a potted plant, and its sensor, display and wiring laid out on the enclosure base" },
+  { ...find("Apex Race Lab"), mark: "APEX / LAB", theme: "Race strategy", image: "/hangar/projects/apex-race-lab.jpg", imageAlt: "The start screen of the Apex Race Lab prototype" },
+  {
+    title: "Aquareef",
+    description: "A little ocean for my desk: a small desk buddy built around an ESP32 and an OLED display, in a case I designed and 3D printed myself. My first physical product, one I can hold in my hand or give to a friend.",
+    detail: "A first step into hardware and physical AI products. It runs and charges over USB for now, with a LiPo battery planned so it can run on its own. The case took a lot of trial and error to print. The wiring and the soldering took longer: building hardware turned out to be less about building and more about debugging.",
+    href: "https://www.loom.com/share/a883f6619f8742c386a23ec450ec2436",
+    action: "Watch walkthrough",
+    label: "HARDWARE · ESP32 · 3D PRINTING",
+    mark: "AQUA / REEF", theme: "Desk companion",
+    image: "/hangar/projects/aquareef.jpg", imageAlt: "Rohith holding Aquareef, a small green device with a reef scene on its screen",
+  },
+  {
+    title: "Touch Grass",
+    description: "A personal focus-device prototype pairing an NFC tag, a 3D-printed enclosure, and an iPhone app to manage distracting apps. A small physical reminder that not every notification deserves a meeting.",
+    detail: "Designed around a tap-to-toggle interaction using Apple Shortcuts and Screen Time. The project includes the iOS app and a custom enclosure for the NFC tag.",
+    href: "/touch-grass.webp",
+    action: "View enclosure design",
+    label: "HARDWARE · iOS PROTOTYPE",
+    mark: "TOUCH / GRASS", theme: "Digital wellbeing",
+    image: "/touch-grass.webp", imageAlt: "The Touch Grass NFC tag enclosure", tall: true,
+  },
+  { ...find("Meal-prep planner"), action: "Watch walkthrough", label: "PERSONAL PROJECT · MEAL PLANNING", mark: "MEAL / PLAN", theme: "Everyday planning" },
 ];
