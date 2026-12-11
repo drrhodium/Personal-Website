@@ -86,7 +86,7 @@ export const projectPortfolioData = {
   ],
   consulting: [
       {
-        title: 'ERP Selection & Implementation for a German eVTOL Startup',
+        title: 'ERP Selection & Implementation for a European eVTOL Startup',
         description: 'Led the end-to-end ERP journey — from operational assessment and requirement gathering to vendor selection and full-scale implementation. The solution streamlined supply chain and production planning, achieving better process control and scalability.\n\nResults Achieved:\n✅ 100% accuracy in inventory operations\n✅ 15% reduction in indirect labour hours',
         image: '/evtol-erp-implementation.jpg',
         liveUrl: '#',

@@ -74,13 +74,13 @@ export const personalProjects = [
     href: "https://www.loom.com/share/7679342bc7104fbb96e3afef463aced1",
   },
   {
-    title: "Parts & tools calibration tracker",
+    title: "Parts & Tools Calibration Tracker",
     description:
       "A prototype bringing calibration deadlines, email reminders, and AI-assisted prioritization into one dashboard. Designed to make the next due date easier to spot before it becomes yesterday’s problem.",
     href: "https://www.loom.com/share/58f65df0b1f243038a4f67d539c7c417",
   },
   {
-    title: "Meal-prep planner",
+    title: "Meal-Prep Planner",
     description:
       "Built with Claude to plan six days of meals, calculate ingredient quantities from my macros, and share the plan with my cook through Google Sheets. Less weekly coordination; the same serious attention to lunch.",
     href: "https://www.loom.com/share/af53021d2b3e4492ade381c33bb58d34",
@@ -95,7 +95,7 @@ export const caseStudies: CaseStudy[] = [
     number: "01",
     category: "MRO · ERP implementation",
     title: "One ERP for an MRO, from hangar entry to delivery.",
-    client: "North American MRO organization",
+    client: "North American MRO Organization",
     visual: "mro",
     visualLabel: "MAINTENANCE & SUPPLY CHAIN",
     intro:
@@ -111,7 +111,7 @@ export const caseStudies: CaseStudy[] = [
     number: "02",
     category: "eVTOL · ERP selection & delivery",
     title: "Building the operational foundation for an eVTOL startup.",
-    client: "German eVTOL startup",
+    client: "European eVTOL Startup",
     visual: "evtol",
     visualLabel: "ADVANCED AIR MOBILITY",
     intro:
@@ -127,7 +127,7 @@ export const caseStudies: CaseStudy[] = [
     number: "03",
     category: "Automotive · AI & aftersales",
     title: "Finding practical uses for AI in aftersales operations.",
-    client: "Global automotive OEM",
+    client: "Global Automotive OEM",
     visual: "ai",
     visualLabel: "AI & AFTERSALES",
     intro:
@@ -143,7 +143,7 @@ export const caseStudies: CaseStudy[] = [
     number: "04",
     category: "Defense MRO · ERP transformation",
     title: "Moving a defense MRO from legacy systems to a new ERP.",
-    client: "Indian defense MRO major",
+    client: "Indian Defense MRO Major",
     visual: "defense",
     visualLabel: "DEFENSE MAINTENANCE",
     intro:
@@ -157,7 +157,7 @@ export const caseStudies: CaseStudy[] = [
     number: "05",
     category: "Avionics · Data migration",
     title: "Running a data migration across four regions.",
-    client: "North American avionics major",
+    client: "North American Avionics Major",
     visual: "migration",
     visualLabel: "DATA MIGRATION",
     intro:
@@ -171,7 +171,7 @@ export const caseStudies: CaseStudy[] = [
     number: "06",
     category: "Specialty aircraft · AI & warranty",
     title: "Finding warranty leakage, and scoring the dealers behind it.",
-    client: "North American specialty aircraft major",
+    client: "North American Specialty Aircraft Major",
     visual: "audit",
     visualLabel: "WARRANTY & DEALERS",
     intro:
@@ -187,7 +187,7 @@ export const caseStudies: CaseStudy[] = [
     number: "07",
     category: "Manufacturing · Technology strategy",
     title: "Making a fragmented technology landscape easier to work with.",
-    client: "Global energy OEM",
+    client: "Global Energy OEM",
     visual: "systems",
     visualLabel: "CONNECTED OPERATIONS",
     intro:
@@ -306,7 +306,7 @@ export const recentPrototypes = [
     label: "SPORTS ANALYTICS · SIMULATION · INTERACTION DESIGN",
   },
   {
-    title: "Soil-moisture monitor",
+    title: "Soil-Moisture Monitor",
     description: "An ESP32-based hardware prototype designed to tell me when a potted plant needs water, using a soil sensor, an OLED display, and a buzzer. The plant now has a way to escalate the issue.",
     detail: "The project combines electronics with a custom 3D-printed enclosure. I revised the lid and component layout after a test print to accommodate the display, breadboard, wiring, and USB connection. The image shows the enclosure design; physical fit checks remain part of the build.",
     href: "/prototypes/plant-monitor-design.png",
@@ -323,8 +323,8 @@ const find = (title: string): Omit<Project, 'mark' | 'theme'> => ({ action: "Wat
 export const projects: Project[] = [
   { ...find("MRO Shift Handover"), mark: "SHIFT / SYNC", theme: "Aviation operations", image: "/hangar/projects/mro-shift-handover.jpg", imageAlt: "The hangar overview screen of the MRO Shift Handover prototype" },
   { ...find("PlaneSight Tracker"), action: "Watch walkthrough", label: "PERSONAL PROJECT · SOFTWARE PROTOTYPE", mark: "PLANE / SIGHT", theme: "Aircraft tracking", image: "/planesight-tracker-map.jpg", imageAlt: "A world map with aircraft and location pins" },
-  { ...find("Parts & tools calibration tracker"), action: "Watch walkthrough", label: "PERSONAL PROJECT · SOFTWARE PROTOTYPE", mark: "TOOLS / TRACK", theme: "Calibration planning", image: "/parts-calibration-tools.jpg", imageAlt: "A micrometer being calibrated on a bench" },
-  { ...find("Soil-moisture monitor"), mark: "SOIL / SIGNAL", theme: "Connected hardware", image: "/hangar/projects/soil-monitor.jpg", imageAlt: "The soil-moisture monitor on test beside a potted plant, and its sensor, display and wiring laid out on the enclosure base" },
+  { ...find("Parts & Tools Calibration Tracker"), action: "Watch walkthrough", label: "PERSONAL PROJECT · SOFTWARE PROTOTYPE", mark: "TOOLS / TRACK", theme: "Calibration planning", image: "/parts-calibration-tools.jpg", imageAlt: "A micrometer being calibrated on a bench" },
+  { ...find("Soil-Moisture Monitor"), mark: "SOIL / SIGNAL", theme: "Connected hardware", image: "/hangar/projects/soil-monitor.jpg", imageAlt: "The soil-moisture monitor on test beside a potted plant, and its sensor, display and wiring laid out on the enclosure base" },
   { ...find("Apex Race Lab"), mark: "APEX / LAB", theme: "Race strategy", image: "/hangar/projects/apex-race-lab.jpg", imageAlt: "The start screen of the Apex Race Lab prototype" },
   {
     title: "Aquareef",
@@ -346,5 +346,5 @@ export const projects: Project[] = [
     mark: "TOUCH / GRASS", theme: "Digital wellbeing",
     image: "/touch-grass.webp", imageAlt: "The Touch Grass NFC tag enclosure", tall: true,
   },
-  { ...find("Meal-prep planner"), action: "Watch walkthrough", label: "PERSONAL PROJECT · MEAL PLANNING", mark: "MEAL / PLAN", theme: "Everyday planning" },
+  { ...find("Meal-Prep Planner"), action: "Watch walkthrough", label: "PERSONAL PROJECT · MEAL PLANNING", mark: "MEAL / PLAN", theme: "Everyday planning" },
 ];

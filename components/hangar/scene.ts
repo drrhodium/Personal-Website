@@ -247,7 +247,7 @@ export function createScene(host: HTMLElement, events: SceneEvents) {
     return ({
       about: ['Account management', 'Consulting', 'Product'], experience: ['Ramco Systems', 'Tech Mahindra'],
       clients: ['MRO ERP implementation', 'eVTOL operations', 'AI in automotive aftersales', '+ And more'],
-      projects: ['MRO Shift Handover', 'PlaneSight Tracker', 'Parts & tools calibration tracker', '+ And more'],
+      projects: ['MRO Shift Handover', 'PlaneSight Tracker', 'Parts & Tools Calibration Tracker', '+ And more'],
       fitness: ['89 kg to 60 kg', 'Building consistency', 'Preparing for ICN in 2027'], hobbies: ['LEGO builds', 'A different kind of assembly'],
       contact: ['WhatsApp', 'Email', 'LinkedIn'],
     } as Record<Section, string[]>)[id];
