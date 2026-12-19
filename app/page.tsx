@@ -11,7 +11,7 @@ export default function Page() {
       {/* Start the first frame, the scene and the two display fonts downloading before any script runs.
           The scene address must match the one in components/hangar/scene.ts. */}
       <link rel="preload" href="/hangar/desk-loading.jpg" as="image" media="(min-aspect-ratio: 21/20)" />
-      <link rel="preload" href="/hangar/hangar-baked.glb?v=night-6" as="fetch" crossOrigin="anonymous" />
+      <link rel="preload" href="/hangar/hangar-baked.glb?v=night-7" as="fetch" crossOrigin="anonymous" />
       <link rel="preload" href="/hangar/fonts/vt323.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
       <link rel="preload" href="/hangar/fonts/archivo-expanded.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
       <Hangar />

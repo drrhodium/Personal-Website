@@ -31,7 +31,7 @@ const formMeta: Record<Section, { type: string; priority: string; entries: strin
   projects: { type: 'SIDE PROJECTS', priority: 'ROUTINE', entries: `${projects.length} builds` },
   fitness: { type: 'OFF DUTY', priority: 'ROUTINE', entries: '1 log' },
   hobbies: { type: 'OFF DUTY', priority: 'ROUTINE', entries: '1 build' },
-  contact: { type: 'OPEN CHANNEL', priority: 'ANY TIME', entries: '3 lines' },
+  contact: { type: 'OPEN CHANNEL', priority: 'ANY TIME', entries: '2 lines' },
 };
 const printed = () => new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-');
 // A small airliner seen from above, nose to the right. It flies the loading track here and on the desk monitor.
@@ -402,7 +402,6 @@ export default function Hangar() {
                 <h3>Let’s start a conversation.</h3>
                 <p>Interested in working together, or curious about something on the desk? Get in touch. If you’d like my résumé, just ask.</p>
                 <div className="hangar-contact">
-                  <a href="https://wa.me/919500941889" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><b>&#8599;</b></a>
                   <a href="mailto:rohithejjaparapu@gmail.com"><span>Email</span><b>&#8599;</b></a>
                   <a href="https://www.linkedin.com/in/rohithejjaparapu/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><b>&#8599;</b></a>
                 </div>

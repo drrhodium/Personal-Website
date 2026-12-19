@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowRight,
-  MessageCircle,
   Plus,
   Minus,
   Menu,
@@ -593,15 +592,6 @@ export function Portfolio() {
               >
                 <Linkedin size={20} />
                 <span>Connect on LinkedIn</span>
-                <ArrowUpRight size={20} />
-              </a>
-              <a
-                href="https://wa.me/919500941889"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle size={20} />
-                <span>Message me on WhatsApp</span>
                 <ArrowUpRight size={20} />
               </a>
             </div>

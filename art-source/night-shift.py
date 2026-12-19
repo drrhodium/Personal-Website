@@ -750,7 +750,6 @@ PB.finish(); HB.finish()
 VT = bpy.data.fonts.load(os.path.join(ROOT, '../public/hangar/fonts/vt323.ttf'))
 face = lambda u, v, w: Tb @ Matrix.Translation((u, v, w))
 label_text("LET'S TALK", M_lcdink, phone, face(.2, .345, .0822), .118, font=VT, bucket='contact_phone')
-label_text('WHATSAPP  EMAIL  LINKEDIN', M_lcdink, phone, face(.2, .245, .0822), .05, font=VT, bucket='contact_phone')
 for i, k in enumerate(keys):
     label_text(k, M_legend, phone, face(.02 + (i % 3) * .165, -.18 - (i // 3) * .105, .0935), .052, bucket='contact_phone')
 

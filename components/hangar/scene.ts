@@ -249,7 +249,7 @@ export function createScene(host: HTMLElement, events: SceneEvents) {
       clients: ['MRO ERP implementation', 'eVTOL operations', 'AI in automotive aftersales', '+ And more'],
       projects: ['MRO Shift Handover', 'PlaneSight Tracker', 'Parts & Tools Calibration Tracker', '+ And more'],
       fitness: ['89 kg to 60 kg', 'Building consistency', 'Preparing for ICN in 2027'], hobbies: ['LEGO builds', 'A different kind of assembly'],
-      contact: ['WhatsApp', 'Email', 'LinkedIn'],
+      contact: ['Email', 'LinkedIn'],
     } as Record<Section, string[]>)[id];
   }
 
@@ -463,7 +463,7 @@ export function createScene(host: HTMLElement, events: SceneEvents) {
   let gltfReady = false;
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const ready: Promise<void> = new Promise((resolve, reject) => {
-    loader.load('/hangar/hangar-baked.glb?v=night-6', gltf => {
+    loader.load('/hangar/hangar-baked.glb?v=night-7', gltf => {
       if (disposed) return;
       const maxAniso = renderer.capabilities.getMaxAnisotropy();
       // Phones only: the desk's light map is 4096 pixels square, more than a phone screen can show and a lot of
