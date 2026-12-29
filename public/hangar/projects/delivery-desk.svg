@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#f6f4ee"/>
+  <g font-family="Arial,sans-serif" fill="#292822">
+    <path stroke="#bb5636" stroke-width="6" d="M50 22v38M31 41h38M37 28l26 26M37 54l26-26M43 24l14 34M33 48l34-14M33 34l34 14M43 58l14-34"/>
+    <text x="84" y="49" font-size="23" font-weight="600">Claude Projects</text>
+    <text x="759" y="48" font-size="17" text-anchor="end" fill="#716d62" letter-spacing="2">SIMULATION</text>
+    <path stroke="#d5d1c8" d="M0 80H800"/>
+    <text x="39" y="139" font-family="Georgia,serif" font-size="46">My delivery desk</text>
+    <text x="758" y="134" font-size="20" text-anchor="end">Tuesday, 1 Dec</text>
+    <rect x="38" y="165" width="724" height="186" rx="15" fill="#fff" stroke="#d9d5cc"/>
+    <path stroke="#e5e1d9" d="M38 227H762M38 289H762"/>
+    <g font-size="23" font-weight="600">
+      <text x="60" y="204">Northline Mobility</text><text x="60" y="266">Juniper Retail</text><text x="60" y="328">Alder Advisory</text>
+    </g>
+    <g font-size="20" fill="#625e56">
+      <text x="320" y="203">Warranty reviews</text><text x="320" y="265">Stock planning</text><text x="320" y="327">Unbilled work</text>
+    </g>
+    <g text-anchor="middle" font-size="19" font-weight="600">
+      <rect x="602" y="178" width="138" height="36" rx="18" fill="#fbe3d7"/><text x="671" y="203" fill="#983d24">At risk</text>
+      <rect x="602" y="240" width="138" height="36" rx="18" fill="#fff1ce"/><text x="671" y="265" fill="#775010">Watch</text>
+      <rect x="602" y="302" width="138" height="36" rx="18" fill="#dff0e6"/><text x="671" y="327" fill="#1e674d">On track</text>
+    </g>
+    <rect x="38" y="375" width="6" height="46" rx="3" fill="#b75031"/>
+    <text x="61" y="406" font-size="22"><tspan font-weight="bold" fill="#993f24">14:30</tspan><tspan dx="20">Update Maya about the missing file.</tspan></text>
+  </g>
+</svg>

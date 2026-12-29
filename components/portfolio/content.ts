@@ -321,6 +321,18 @@ export const recentPrototypes = [
 export type Project = { title: string; description: string; detail?: string; href: string; action: string; label: string; mark: string; theme: string; image?: string; imageAlt?: string; tall?: boolean };
 const find = (title: string): Omit<Project, 'mark' | 'theme'> => ({ action: "Watch walkthrough", label: "", ...[...recentPrototypes, ...personalProjects].find(p => p.title === title)! });
 export const projects: Project[] = [
+  {
+    title: "Delivery Lead Workspace",
+    description: "Three clients, one afternoon, and a missing file that could delay a launch. Take a two-minute tour of how I track deadlines, follow up with the team and keep clients informed.",
+    detail: "I built this Claude Projects simulation with fictional client data. Follow a warranty reporting issue from the first email to the launch decision, then switch clients to review the results of a trial.",
+    href: "https://warranty-intelligence-rohith.tunedcart2.chatgpt.site/?v=4#tour",
+    action: "Start guided tour",
+    label: "CLIENT DELIVERY · INTERACTIVE DEMO",
+    mark: "DELIVERY / DESK",
+    theme: "Client delivery",
+    image: "/hangar/projects/delivery-desk.svg",
+    imageAlt: "Three client projects with Northline’s launch at risk and a reminder to update Maya by 14:30",
+  },
   { ...find("MRO Shift Handover"), mark: "SHIFT / SYNC", theme: "Aviation operations", image: "/hangar/projects/mro-shift-handover.jpg", imageAlt: "The hangar overview screen of the MRO Shift Handover prototype" },
   { ...find("PlaneSight Tracker"), action: "Watch walkthrough", label: "PERSONAL PROJECT · SOFTWARE PROTOTYPE", mark: "PLANE / SIGHT", theme: "Aircraft tracking", image: "/planesight-tracker-map.jpg", imageAlt: "A world map with aircraft and location pins" },
   { ...find("Parts & Tools Calibration Tracker"), action: "Watch walkthrough", label: "PERSONAL PROJECT · SOFTWARE PROTOTYPE", mark: "TOOLS / TRACK", theme: "Calibration planning", image: "/parts-calibration-tools.jpg", imageAlt: "A micrometer being calibrated on a bench" },
